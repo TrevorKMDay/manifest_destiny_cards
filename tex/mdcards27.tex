@@ -1,0 +1,76 @@
+\documentclass{article}
+
+% Fonts
+\usepackage{microtype}
+\usepackage{fontspec}
+\setmainfont{Berlin Sans FB}
+\setsansfont{Berlin Sans FB}
+
+% ICONS
+% for card types
+\usepackage{fontawesome5}
+
+% Card generator
+\usepackage{cardgame}
+
+% Set icons
+\newcommand{\changereq}{\faIcon{exchange-alt}}
+\newcommand{\multiplex}{\faIcon{clone}}
+
+% Color schemes:
+% https://colorkit.co/palette/2a0e5f-908999-f7ece4/
+
+% Power-Ups
+
+\definecolor{blue1}{HTML}{BFE2FF}
+\definecolor{blue2}{HTML}{0064B5}
+\definecolor{blue3}{HTML}{00467F}
+
+\DeclareCardType{PowerUp}{
+    tag box content={\textcolor{white}{Power-Up}},
+    background color=blue1,
+    frame color=blue3,
+    title color=blue2,
+    modify name={\color{white}\Large},
+}
+
+% Utility
+
+\definecolor{util1}{HTML}{F7ECE4}
+\definecolor{util2}{HTML}{908999}
+\definecolor{util3}{HTML}{2A0E5F}
+
+\DeclareCardType{Utility}{
+    tag box content={\textcolor{white}{Utility}},
+    background color=util1,
+    frame color=util3,
+    title color=util2,
+    modify name={\color{white}\Large},
+}
+
+
+\begin{document}
+
+    \PowerUp[
+        art=resources/pngs/sport.png,
+        south east content=\changereq,
+    ] {Relentless} {
+        You may start your next attempt this trip during a lockout period.
+    }
+
+    \begin{figure}
+        \ShowCard
+    \end{figure}
+
+    \Utility[
+        art=resources/pngs/poker-cards.png,
+        south east content=\multiplex,
+    ] {Dig for Gold} {
+        Draw $x$ cards, keep half of them.
+    }
+
+    \begin{figure}
+        \ShowCard
+    \end{figure}
+
+\end{document}
