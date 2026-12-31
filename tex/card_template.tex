@@ -1,0 +1,23 @@
+\documentclass[varwidth,]{standalone}
+
+\usepackage{float}
+
+\input{../header}
+
+\begin{document}
+
+    \PowerUp[
+        art=../resources/pngs/sport.png,
+        north west content=RARITY,
+        north east content=REWARD,
+        south west content=WHEN,
+        south east content=CATEGORIES,
+    ] {TITLE} {
+        DESCRIPTION
+    }
+
+    \begin{figure}
+        \ShowCard
+    \end{figure}
+
+\end{document}
