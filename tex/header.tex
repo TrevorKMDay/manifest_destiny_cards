@@ -1,12 +1,23 @@
 % Fonts
+
+\usepackage[T1]{fontenc}
+
 \usepackage{microtype}
 \usepackage{fontspec}
-\setmainfont{Berlin Sans FB}
-\setsansfont{Berlin Sans FB}
+\newfontfamily\berlin[NFSSFamily=berlin]{Berlin Sans FB}
+%\setmainfont{Berlin Sans FB}
+%\setsansfont{Berlin Sans FB}
 
 % Convert unicode arrows into something LaTeX likes
 \usepackage{newunicodechar}
 \newunicodechar{↘}{\ensuremath{\vcenter{\hbox{$\scriptstyle\searrow$}}}}
+
+% SET THE MAX TITLE SIZE MANUALLY
+\newlength{\namewidth}
+\setlength{\namewidth}{1.6in}
+
+\usepackage{adjustbox}
+\newcommand{\fitname}[1]{\adjustbox{max width=\namewidth}{#1}}
 
 % ICONS
 % for card types
@@ -15,9 +26,15 @@
 % Card generator
 \usepackage{cardgame}
 
+% SET THE COLOR FOR MULTIPLEX THINGS
+\newcommand{\mplexcolor}[1]{{\color{ForestGreen} #1}}
+% The text display of the mplex value
+\newcommand{\multiplexvalue}[1]{\mplexcolor{\bfseries #1}}
+% The icon - colored the same
+\newcommand{\multiplex}{\mplexcolor{\faIcon{clone}}}
+
 % Categories
 \newcommand{\changereq}{\faIcon{exchange-alt}}
-\newcommand{\multiplex}{\faIcon{clone}}
 \newcommand{\score}{\faIcon{times-circle}}
 \newcommand{\extraplayer}{\faUserPlus}
 
@@ -30,13 +47,15 @@
 \newcommand{\moreRules}{\faScroll}
 
 % When to play
+\newcommand{\Play}{\faPlay}
 \newcommand{\before}{\faHourglassStart}
 \newcommand{\beforeDec}{\faBell}
 
-\newcommand{\multiplexvalue}[1]{{\color{red}\bfseries#1}}
-
 % Color schemes:
 % https://colorkit.co/palette/2a0e5f-908999-f7ece4/
+
+% Abbreviation to keep the header/tag consistent
+\newcommand{\headfont}{\fontfamily{berlin}\selectfont}
 
 % Power-Ups
 
@@ -45,11 +64,13 @@
 \definecolor{blue3}{HTML}{00467F}
 
 \DeclareCardType{PowerUp}{
-    tag box content={\textcolor{white}{Power-Up}},
+    % For some reason, leave this first
+    tag box content={\textcolor{white}{\headfont{}Power-Up}},
     background color=blue1,
     frame color=blue3,
     title color=blue2,
-    modify name={\color{white}\Large},
+    modify name={\headfont\color{white}\Large},
+    modify text={\fontfamily{lmss}\selectfont}
 }
 
 % Utility
