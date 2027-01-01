@@ -35,14 +35,13 @@ find . -name "*.tex" -exec latexmk -pdfxe {} \;
 cd "${wd}" || exit
 
 # Copy PDFs from card dump
-rm pdfs/*.pdf
+rm -f pdfs/*.pdf
 rsync -u card_dump/*.pdf pdfs/
 
 mkdir -p pngs/
 for pdf in pdfs/*.pdf ; do
 
     bn=$(basename "${pdf}" .pdf)
-
-    pdftoppm -png -r 300 "${pdf}" pngs/"${bn}.png"
+    pdftoppm -singlefile -png -r 300 "${pdf}" pngs/"${bn}"
 
 done
